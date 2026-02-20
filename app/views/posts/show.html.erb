@@ -1,0 +1,25 @@
+<% content_for :title, @post.title %>
+
+<div class="container">
+  <%= link_to "← Back to #{@post.domain}", domain_posts_path(@post.domain) %>
+
+  <article class="post">
+    <h1><%= @post.title %></h1>
+
+    <div class="post-meta">
+      <% if @post.authors.any? %>
+        <span>By <%= @post.authors.map(&:full_name).join(", ") %></span>
+      <% end %>
+      <% if @post.category %>
+        <span class="category"><%= @post.category.title %></span>
+      <% end %>
+      <% if @post.tags.any? %>
+        <span class="tags"><%= @post.tags.map(&:title).join(", ") %></span>
+      <% end %>
+    </div>
+
+    <div class="post-content">
+      <%= simple_format @post.content %>
+    </div>
+  </article>
+</div>

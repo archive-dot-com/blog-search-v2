@@ -1,0 +1,34 @@
+<% content_for :title, params[:domain] ? "#{params[:domain]} — Blog Search" : "Blog Search" %>
+
+<div class="container">
+  <h1><%= params[:domain] || "All Posts" %></h1>
+
+  <%= form_with url: params[:domain] ? domain_posts_path(params[:domain]) : root_path, method: :get, local: true do |f| %>
+    <div class="search-bar">
+      <%= f.search_field :search, value: params[:search], placeholder: "Search by title…", autofocus: true %>
+      <%= f.submit "Search" %>
+      <% if params[:search].present? %>
+        <%= link_to "Clear", params[:domain] ? domain_posts_path(params[:domain]) : root_path %>
+      <% end %>
+    </div>
+  <% end %>
+
+
+  <% if @posts.any? %>
+    <ul class="posts-list">
+      <% @posts.each do |post| %>
+        <li>
+          <%= link_to post.title, domain_post_path(post.domain, post.slug) %>
+          <% if post.authors.any? %>
+            <span class="meta">by <%= post.authors.map(&:full_name).join(", ") %></span>
+          <% end %>
+          <% if post.category %>
+            <span class="category"><%= post.category.title %></span>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="empty">No posts found<%= " for \"#{params[:search]}\"" if params[:search].present? %>.</p>
+  <% end %>
+</div>
